@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
-import { doc, onSnapshot, updateDoc } from 'firebase/firestore'
-import { auth, db } from '../../firebase'
+import { auth } from '../../firebase'
+import { subscribeToUserProfile, updateUserProfile, } from '../userData.js'
 import '../User Page/UserPage.css'
 import './ProfilePage.css'
 
@@ -45,16 +45,15 @@ function ProfilePage() {
         return
       }
 
-      unsubscribeProfile = onSnapshot(
-        doc(db, 'users', authenticatedUser.uid),
-        (profileSnapshot) => {
-          if (!profileSnapshot.exists()) {
+      unsubscribeProfile = subscribeToUserProfile(
+        authenticatedUser.uid,
+        (profile) => {
+          if (!profile) {
             setError('Your profile record was not found in the database.')
             setLoading(false)
             return
           }
 
-          const profile = profileSnapshot.data()
           const profileName = typeof profile.name === 'string' ? profile.name : ''
           setName(profileName)
           setSavedName(profileName)
@@ -111,7 +110,7 @@ function ProfilePage() {
 
     setSaving(true)
     try {
-      await updateDoc(doc(db, 'users', user.uid), { name: trimmedName })
+      await updateUserProfile(user.uid, { name: trimmedName })
       setName(trimmedName)
       setSavedName(trimmedName)
       setStatus('Your profile was updated.')
@@ -135,6 +134,12 @@ function ProfilePage() {
     if (window.matchMedia(mobileMenuQuery).matches) setSidebarOpen(false)
   }
 
+  function handleCancel() {
+    setName(savedName)
+    setError('')
+    setStatus('')
+  }
+
   const displayName = savedName || user?.displayName || 'Your profile'
 
   return (
@@ -144,14 +149,13 @@ function ProfilePage() {
       )}
 
       <aside className={`dashboard-sidebar${sidebarOpen ? ' open' : ''}`}>
-        <a className="dashboard-logo" href="/user">financy<span>.</span></a>
+        <a className="dashboard-logo" href="/user">
+          financy<span>.</span>
+        </a>
         <p className="dashboard-menu-heading">MENU</p>
         <nav className="dashboard-nav" aria-label="Main navigation">
           <a className="dashboard-nav-item" href="/user" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">⌂</span> Overview
-          </a>
-          <a className="dashboard-nav-item selected" href="/profile" onClick={closeMenuAfterNavigation}>
-            <span aria-hidden="true">👤</span> Profile
           </a>
         </nav>
         <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}>
@@ -210,10 +214,7 @@ function ProfilePage() {
                   <button className="profile-save" type="submit" disabled={saving || !user}>
                     {saving ? 'Saving...' : 'Save changes'}
                   </button>
-                  <button className="profile-cancel" type="button" onClick={() => { setName(savedName), setError(''), setStatus('')}}
-                    disabled={saving || name === savedName}>
-                    Cancel
-                  </button>
+                  <button className="profile-cancel" type="button" onClick={handleCancel} disabled={saving || name === savedName}> Cancel </button>
                 </div>
               </form>
             )}

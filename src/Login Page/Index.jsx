@@ -31,7 +31,8 @@ function Index() {
       window.location.assign(`/user?email=${encodeURIComponent(email.trim())}`)
     } catch (firebaseError) {
       const messages = {
-        'auth/configuration-not-found': 'Firebase Authentication is not initialized for this project. In Firebase Console, open the configured project, select Authentication, click Get started, and enable Email/Password.',
+        'auth/configuration-not-found':
+        'Firebase Authentication is not initialized for this project. In Firebase Console, open the configured project, select Authentication, click Get started, and enable Email/Password.',
         'auth/invalid-credential': 'The email or password is incorrect.',
         'auth/user-disabled': 'This account has been disabled.',
         'auth/too-many-requests': 'Too many attempts. Please try again later.',
@@ -76,7 +77,7 @@ function Index() {
             </div>
             <div className="password-wrap">
               <input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(event) => setPassword(event.target.value)} />
-              <button className="password-toggle" type="button"aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword((visible) => !visible)}>
+              <button className="password-toggle" type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword((visible) => !visible)}>
                 {showPassword ? (
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M3 3l18 18M10.6 10.7a2 2 0 002.7 2.7M9.9 4.2A11.2 11.2 0 0112 4c5.5 0 9 5.5 9 8a9.3 9.3 0 01-2.1 3.2M6.2 6.2C4.2 7.6 3 9.8 3 12c0 2.5 3.5 8 9 8a9.7 9.7 0 004.1-1" />

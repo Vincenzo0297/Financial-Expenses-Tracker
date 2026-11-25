@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
-import { auth, db } from '../firebase'
+import { auth } from '../firebase'
+import { createUserProfile } from '../User/userData.js'
 import '../Login Page/Style.css'
 
 function Register() {
@@ -43,22 +43,28 @@ function Register() {
     try {
       const credential = await createUserWithEmailAndPassword(auth, email.trim(), password)
       accountCreated = true
-      await setDoc(doc(db, 'users', credential.user.uid), {
+      await createUserProfile(credential.user.uid, {
         name: name.trim(),
         email: credential.user.email,
-        createdAt: serverTimestamp(),
       })
       setError('')
       setSubmitted(true)
-      window.setTimeout(() => window.location.assign(`/user?email=${encodeURIComponent(email.trim())}`), 500)
+      window.setTimeout(
+        () => window.location.assign(`/user?email=${encodeURIComponent(email.trim())}`),
+        500,
+      )
     } catch (firebaseError) {
       if (accountCreated) {
         const firestoreMessages = {
-          'permission-denied': 'Firestore rejected the profile write. Deploy firestore.rules and confirm they allow users/{uid} for the signed-in user.',
-          'failed-precondition': 'Firestore is not ready. Create the Cloud Firestore database in the Firebase Console.',
-          unavailable: 'Firestore is temporarily unavailable. Your account was created; you can still sign in.',
+          'permission-denied':
+          'Firestore rejected the profile write. Deploy firestore.rules and confirm they allow users/{uid} for the signed-in user.',
+          'failed-precondition':
+          'Firestore is not ready. Create the Cloud Firestore database in the Firebase Console.',
+          unavailable:
+          'Firestore is temporarily unavailable. Your account was created; you can still sign in.',
         }
-        const message = firestoreMessages[firebaseError.code] || 'Your account was created, but the profile could not be saved. You can still sign in.'
+        const message = firestoreMessages[firebaseError.code]
+          || 'Your account was created, but the profile could not be saved. You can still sign in.'
         setError(`${message} (Firebase error: ${firebaseError.code || 'unknown'})`)
         return
       }
@@ -67,12 +73,16 @@ function Register() {
         'auth/email-already-in-use': 'An account already exists for this email. Please sign in instead.',
         'auth/invalid-email': 'Please enter a valid email address.',
         'auth/weak-password': 'Your password is too weak.',
-        'auth/configuration-not-found': 'Firebase Authentication is not initialized for this project. In Firebase Console, open the configured project, select Authentication, click Get started, and enable Email/Password.',
-        'auth/operation-not-allowed': 'Email/password registration is disabled. Enable it in Firebase Console under Authentication > Sign-in method.',
-        'auth/unauthorized-domain': 'This site domain is not authorized for Firebase Authentication. Add it under Authentication > Settings > Authorized domains.',
+        'auth/configuration-not-found':
+        'Firebase Authentication is not initialized for this project. In Firebase Console, open the configured project, select Authentication, click Get started, and enable Email/Password.',
+        'auth/operation-not-allowed':
+        'Email/password registration is disabled. Enable it in Firebase Console under Authentication > Sign-in method.',
+        'auth/unauthorized-domain':
+        'This site domain is not authorized for Firebase Authentication. Add it under Authentication > Settings > Authorized domains.',
         'auth/network-request-failed': 'Could not reach Firebase. Check your internet connection and try again.',
       }
-      const message = messages[firebaseError.code] || 'Unable to create account. Check Firebase Authentication settings and try again.'
+      const message = messages[firebaseError.code]
+        || 'Unable to create account. Check Firebase Authentication settings and try again.'
       setError(`${message} (Firebase error: ${firebaseError.code || 'unknown'})`)
     } finally {
       setIsSubmitting(false)
@@ -114,7 +124,7 @@ function Register() {
 
           <div className="field">
             <label htmlFor="register-password">Password</label>
-            <input id="register-password" name="password" type="password" autoComplete="new-password" placeholder="At least 8 characters" value={password} onChange={(event) => setPassword(event.target.value)}/>
+            <input id="register-password" name="password" type="password" autoComplete="new-password" placeholder="At least 8 characters" value={password} onChange={(event) => setPassword(event.target.value)} />
           </div>
 
           <div className="field">
