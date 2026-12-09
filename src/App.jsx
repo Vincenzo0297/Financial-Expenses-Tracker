@@ -3,6 +3,8 @@ import Index from './Login Page/Index.jsx'
 import Register from './Register Page/Register.jsx'
 import UserPage from './User/User Page/UserPage.jsx'
 import ProfilePage from './User/Profile Page/ProfilePage.jsx'
+import CalendarPage from './User/Calendar/CalendarPage.jsx'
+import WishlistPage from './User/Wishlist/WishlistPage.jsx'
 
 function App() {
   return (
@@ -12,6 +14,8 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/user" element={<UserPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/calendar" element={<CalendarPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="*" element={<Index />} />
       </Routes>
     </BrowserRouter>

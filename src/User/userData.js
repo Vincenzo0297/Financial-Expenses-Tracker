@@ -59,6 +59,73 @@ export function deleteTransaction(userId, transactionId) {
   return deleteDoc(doc(db, 'users', userId, 'transactions', transactionId))
 }
 
+export function subscribeToCalendarEvents(userId, onChange, onError) {
+  const eventsQuery = query(
+    collection(db, 'users', userId, 'calendarEvents'),
+    orderBy('date', 'asc'),
+  )
+
+  return onSnapshot(
+    eventsQuery,
+    (snapshot) => {
+      const events = snapshot.docs.map((eventDocument) => ({
+        id: eventDocument.id,
+        ...eventDocument.data(),
+      }))
+      onChange(events)
+    },
+    onError,
+  )
+}
+
+export function saveCalendarEvent(userId, eventData) {
+  return addDoc(collection(db, 'users', userId, 'calendarEvents'), {
+    ...eventData,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export function deleteCalendarEvent(userId, eventId) {
+  return deleteDoc(doc(db, 'users', userId, 'calendarEvents', eventId))
+}
+
+export function subscribeToWishlistItems(userId, onChange, onError) {
+  const wishlistQuery = query(
+    collection(db, 'users', userId, 'wishlistItems'),
+    orderBy('name', 'asc'),
+  )
+
+  return onSnapshot(
+    wishlistQuery,
+    (snapshot) => {
+      const items = snapshot.docs.map((itemDocument) => ({
+        id: itemDocument.id,
+        ...itemDocument.data(),
+      }))
+      onChange(items)
+    },
+    onError,
+  )
+}
+
+export function saveWishlistItem(userId, itemId, itemData) {
+  if (itemId) {
+    return updateDoc(
+      doc(db, 'users', userId, 'wishlistItems', itemId),
+      itemData,
+    )
+  }
+
+  return addDoc(collection(db, 'users', userId, 'wishlistItems'), {
+    ...itemData,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export function deleteWishlistItem(userId, itemId) {
+  return deleteDoc(doc(db, 'users', userId, 'wishlistItems', itemId))
+}
+
 export function createUserProfile(userId, profile) {
   return setDoc(doc(db, 'users', userId), {
     ...profile,
