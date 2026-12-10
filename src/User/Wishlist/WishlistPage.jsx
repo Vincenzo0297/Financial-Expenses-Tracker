@@ -145,16 +145,14 @@ function WishlistPage() {
 
     setSaving(true)
     try {
+      const wasEditing = Boolean(editingItemId)
       await saveWishlistItem(user.uid, editingItemId, {
         name: trimmedName,
         estimatedPrice: parsedPrice,
         comment: trimmedComment,
       })
-      setName('')
-      setEstimatedPrice('')
-      setComment('')
-      setEditingItemId(null)
-      setStatus(editingItemId ? 'Wishlist item updated.' : 'Wishlist item added.')
+      resetForm()
+      setStatus(wasEditing ? 'Wishlist item updated.' : 'Wishlist item added.')
     } catch (saveError) {
       setError(`Unable to save this wishlist item (Firebase error: ${saveError.code || 'unknown'}).`)
     } finally {
@@ -173,12 +171,7 @@ function WishlistPage() {
     setDeletingItemId(item.id)
     try {
       await deleteWishlistItem(user.uid, item.id)
-      if (editingItemId === item.id) {
-        setName('')
-        setEstimatedPrice('')
-        setComment('')
-        setEditingItemId(null)
-      }
+      if (editingItemId === item.id) resetForm()
       setStatus('Wishlist item deleted.')
     } catch (deleteError) {
       setError(`Unable to delete this wishlist item (Firebase error: ${deleteError.code || 'unknown'}).`)

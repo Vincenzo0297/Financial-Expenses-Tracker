@@ -9,7 +9,14 @@
 
 .profile-form {
   display: grid;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profile-detail,
+.profile-message,
+.profile-actions {
+  grid-column: 1 / -1;
 }
 
 .profile-field {
@@ -25,8 +32,8 @@
 
 .profile-field input {
   width: 100%;
-  min-height: 44px;
-  padding: 0 12px;
+  height: 38px;
+  padding: 0 9px;
   border: 1px solid #e9e3eb;
   border-radius: 9px;
   color: #514654;
@@ -84,13 +91,13 @@
 .profile-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .profile-save,
 .profile-cancel {
-  min-height: 42px;
-  padding: 0 16px;
+  min-height: 38px;
+  padding: 0 12px;
   border: 1px solid transparent;
   border-radius: 9px;
   cursor: pointer;
@@ -132,5 +139,9 @@
 @media (max-width: 720px) {
   .profile-card {
     padding: 20px 16px;
+  }
+
+  .profile-form {
+    grid-template-columns: 1fr;
   }
 }

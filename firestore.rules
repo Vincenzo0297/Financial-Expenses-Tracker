@@ -72,6 +72,38 @@ service cloud.firestore {
         allow delete: if request.auth != null
           && request.auth.uid == userId;
       }
+
+      match /travelPlans/{planId} {
+        allow read: if request.auth != null
+          && request.auth.uid == userId;
+        allow create, update: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly([
+            'date', 'location', 'place', 'time', 'estimatedCost', 'notes', 'createdAt'
+          ])
+          && request.resource.data.keys().hasAll([
+            'date', 'location', 'place', 'estimatedCost', 'createdAt'
+          ])
+          && request.resource.data.date is string
+          && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && request.resource.data.location is string
+          && request.resource.data.location.size() > 0
+          && request.resource.data.location.size() <= 120
+          && request.resource.data.place is string
+          && request.resource.data.place.size() > 0
+          && request.resource.data.place.size() <= 120
+          && (!('time' in request.resource.data)
+            || request.resource.data.time is string)
+          && (request.resource.data.estimatedCost == null
+            || (request.resource.data.estimatedCost is number
+              && request.resource.data.estimatedCost >= 0))
+          && (!('notes' in request.resource.data)
+            || (request.resource.data.notes is string
+              && request.resource.data.notes.size() <= 500))
+          && request.resource.data.createdAt is timestamp;
+        allow delete: if request.auth != null
+          && request.auth.uid == userId;
+      }
     }
   }
 }

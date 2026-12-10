@@ -374,8 +374,8 @@
 .transaction-filter select {
   width: 100%;
   min-width: 0;
-  height: 41px;
-  padding: 0 11px;
+  height: 38px;
+  padding: 0 9px;
   border: 1px solid #e9e3eb;
   border-radius: 9px;
   color: var(--ink);
@@ -391,8 +391,8 @@
 
 .transaction-export,
 .transaction-filter-reset {
-  min-height: 41px;
-  padding: 0 14px;
+  min-height: 38px;
+  padding: 0 11px;
   border: 1px solid #dcebe1;
   border-radius: 9px;
   color: #4c8f70;
@@ -423,7 +423,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   align-items: end;
-  gap: 12px;
+  gap: 8px;
 }
 
 .transaction-field {
@@ -441,8 +441,8 @@
 .transaction-field select {
   width: 100%;
   min-width: 0;
-  height: 41px;
-  padding: 0 11px;
+  height: 38px;
+  padding: 0 9px;
   border: 1px solid #e9e3eb;
   border-radius: 9px;
   color: var(--ink);
@@ -463,8 +463,8 @@
 
 .transaction-submit {
   min-width: 72px;
-  height: 41px;
-  padding: 0 15px;
+  height: 38px;
+  padding: 0 12px;
   border: 0;
   border-radius: 9px;
   color: #fff;
@@ -499,8 +499,8 @@
 
 .transaction-cancel {
   min-width: 72px;
-  height: 41px;
-  padding: 0 15px;
+  height: 38px;
+  padding: 0 12px;
   border: 1px solid #e9e3eb;
   border-radius: 9px;
   color: #817783;

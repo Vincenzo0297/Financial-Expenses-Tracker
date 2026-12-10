@@ -126,6 +126,43 @@ export function deleteWishlistItem(userId, itemId) {
   return deleteDoc(doc(db, 'users', userId, 'wishlistItems', itemId))
 }
 
+export function subscribeToTravelPlans(userId, onChange, onError) {
+  const travelPlansQuery = query(
+    collection(db, 'users', userId, 'travelPlans'),
+    orderBy('date', 'asc'),
+  )
+
+  return onSnapshot(
+    travelPlansQuery,
+    (snapshot) => {
+      const plans = snapshot.docs.map((planDocument) => ({
+        id: planDocument.id,
+        ...planDocument.data(),
+      }))
+      onChange(plans)
+    },
+    onError,
+  )
+}
+
+export function saveTravelPlanItem(userId, itemId, itemData) {
+  if (itemId) {
+    return updateDoc(
+      doc(db, 'users', userId, 'travelPlans', itemId),
+      itemData,
+    )
+  }
+
+  return addDoc(collection(db, 'users', userId, 'travelPlans'), {
+    ...itemData,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export function deleteTravelPlanItem(userId, itemId) {
+  return deleteDoc(doc(db, 'users', userId, 'travelPlans', itemId))
+}
+
 export function createUserProfile(userId, profile) {
   return setDoc(doc(db, 'users', userId), {
     ...profile,
