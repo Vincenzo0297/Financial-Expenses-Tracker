@@ -167,18 +167,12 @@ function ProfilePage() {
             <span aria-hidden="true">✈️</span> Travel Planner
           </a>
         </nav>
-        <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}>
-          <span aria-hidden="true">↪</span> Log out
-        </button>
+        <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}><span aria-hidden="true">↪</span> Log out</button>
       </aside>
 
       <main className={`dashboard-main${sidebarOpen ? '' : ' sidebar-closed'}`}>
         <header className="dashboard-header">
-          <button className="dashboard-menu-button" type="button" aria-label={sidebarOpen ? 'Close menu' : 'Open menu'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((open) => !open)}>
-            <span />
-            <span />
-            <span />
-          </button>
+          <button className="dashboard-menu-button" type="button" aria-label={sidebarOpen ? 'Close menu' : 'Open menu'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((open) => !open)}><span /><span /><span /></button>
           <div>
             <p className="dashboard-date">
               {new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}
@@ -220,9 +214,7 @@ function ProfilePage() {
                 {status && <p className="profile-message success" role="status">{status}</p>}
 
                 <div className="profile-actions">
-                  <button className="profile-save" type="submit" disabled={saving || !user}>
-                    {saving ? 'Saving...' : 'Save changes'}
-                  </button>
+                  <button className="profile-save" type="submit" disabled={saving || !user}>{saving ? 'Saving...' : 'Save changes'}</button>
                   <button className="profile-cancel" type="button" onClick={handleCancel} disabled={saving || name === savedName}> Cancel </button>
                 </div>
               </form>

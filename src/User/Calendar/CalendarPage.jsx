@@ -238,13 +238,7 @@ function CalendarPage() {
 
       <main className={`dashboard-main${sidebarOpen ? '' : ' sidebar-closed'}`}>
         <header className="dashboard-header">
-          <button
-            className="dashboard-menu-button"
-            type="button"
-            aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={sidebarOpen}
-            onClick={() => setSidebarOpen((open) => !open)}
-          >
+          <button className="dashboard-menu-button" type="button" aria-label={sidebarOpen ? 'Close menu' : 'Open menu'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((open) => !open)}>
             <span />
             <span />
             <span />
@@ -328,19 +322,9 @@ function CalendarPage() {
             <form className="calendar-event-form" onSubmit={handleAddEvent}>
               <div className="calendar-event-field">
                 <label htmlFor="calendar-event-title">What is the occasion?</label>
-                <input
-                  id="calendar-event-title"
-                  type="text"
-                  maxLength={120}
-                  placeholder="e.g. Mum's birthday"
-                  value={title}
-                  onChange={(event) => setTitle(event.target.value)}
-                  required
-                />
+                <input id="calendar-event-title" type="text" maxLength={120} placeholder="e.g. Mum's birthday" value={title} onChange={(event) => setTitle(event.target.value)} required />
               </div>
-              <button className="transaction-submit" type="submit" disabled={saving || !user}>
-                {saving ? 'Saving...' : 'Add date'}
-              </button>
+              <button className="transaction-submit" type="submit" disabled={saving || !user}>{saving ? 'Saving...' : 'Add date'}</button>
             </form>
 
             {error && <p className="calendar-message error" role="alert">{error}</p>}
@@ -351,14 +335,7 @@ function CalendarPage() {
                 <div className="calendar-event-item" key={calendarEvent.id}>
                   <span className="calendar-event-dot" aria-hidden="true" />
                   <strong>{calendarEvent.title}</strong>
-                  <button
-                    className="transaction-action delete"
-                    type="button"
-                    disabled={deletingEventId !== null}
-                    onClick={() => handleDeleteEvent(calendarEvent.id)}
-                  >
-                    {deletingEventId === calendarEvent.id ? 'Removing...' : 'Remove'}
-                  </button>
+                  <button className="transaction-action delete" type="button" disabled={deletingEventId !== null} onClick={() => handleDeleteEvent(calendarEvent.id)}>{deletingEventId === calendarEvent.id ? 'Removing...' : 'Remove'}</button>
                 </div>
               )) : (
                 !loading && <p className="calendar-empty">No important dates saved for this day yet.</p>

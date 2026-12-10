@@ -462,11 +462,7 @@ function UserPage() {
 
       <main className={`dashboard-main${sidebarOpen ? '' : ' sidebar-closed'}`} id="overview">
         <header className="dashboard-header">
-          <button className="dashboard-menu-button" type="button" aria-label={sidebarOpen ? 'Close menu' : 'Open menu'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((open) => !open)}>
-            <span />
-            <span />
-            <span />
-          </button>
+          <button className="dashboard-menu-button" type="button" aria-label={sidebarOpen ? 'Close menu' : 'Open menu'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((open) => !open)}><span /><span /><span /></button>
           <div>
             <p className="dashboard-date">
               {new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}
@@ -518,7 +514,7 @@ function UserPage() {
                   </div>
                   <div className="transaction-field">
                     <label htmlFor="transaction-category">Category</label>
-                    <select id="transaction-category" value={category} onChange={(event) => setCategory(event.target.value)} required >
+                    <select id="transaction-category" value={category} onChange={(event) => setCategory(event.target.value)} required>
                       <option value="">Select category</option>
                       {category && !transactionCategories.includes(category) && (
                         <option value={category}>{category}</option>
@@ -563,10 +559,7 @@ function UserPage() {
                   <div className="transaction-filters">
                     <div className="transaction-filter">
                       <label htmlFor="transaction-year-filter">Filter by year</label>
-                      <select
-                        id="transaction-year-filter"
-                        value={yearFilter}
-                        onChange={(event) => {
+                      <select id="transaction-year-filter" value={yearFilter} onChange={(event) => {
                           setYearFilter(event.target.value)
                           setCurrentPage(1)
                         }}
@@ -579,10 +572,7 @@ function UserPage() {
                     </div>
                     <div className="transaction-filter">
                       <label htmlFor="transaction-category-filter">Filter by category</label>
-                      <select
-                        id="transaction-category-filter"
-                        value={categoryFilter}
-                        onChange={(event) => {
+                      <select id="transaction-category-filter" value={categoryFilter} onChange={(event) => {
                           setCategoryFilter(event.target.value)
                           setCurrentPage(1)
                         }}
@@ -596,27 +586,10 @@ function UserPage() {
                       </select>
                     </div>
                     {(yearFilter !== 'all' || categoryFilter !== 'all') && (
-                      <button
-                        className="transaction-filter-reset"
-                        type="button"
-                        onClick={() => {
-                          setYearFilter('all')
-                          setCategoryFilter('all')
-                          setCurrentPage(1)
-                        }}
-                      >
-                        Clear filters
-                      </button>
+                      <button className="transaction-filter-reset" type="button" onClick={() => { setYearFilter('all'); setCategoryFilter('all'); setCurrentPage(1) }}>Clear filters</button>
                     )}
                   </div>
-                  <button
-                    className="transaction-export"
-                    type="button"
-                    onClick={handleExportTransactions}
-                    disabled={transactionsLoading || Boolean(transactionsError) || transactions.length === 0}
-                  >
-                    Export Excel (.xlsx)
-                  </button>
+                  <button className="transaction-export" type="button" onClick={handleExportTransactions} disabled={transactionsLoading || Boolean(transactionsError) || transactions.length === 0}>Export Excel (.xlsx)</button>
                 </div>
                 <div className="transaction-table-wrapper" role="region" aria-label="Transactions table" tabIndex={0}>
                   <table className="transaction-table">
@@ -665,9 +638,7 @@ function UserPage() {
                       <div className="pagination-controls">
                         <button type="button" aria-label="Previous page" disabled={safeCurrentPage === 1} onClick={() => setCurrentPage(safeCurrentPage - 1)}>Previous</button>
                         {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
-                          <button className={safeCurrentPage === page ? 'current' : ''} type="button" aria-label={`Go to page ${page}`} aria-current={safeCurrentPage === page ? 'page' : undefined} key={page} onClick={() => setCurrentPage(page)}>
-                            {page}
-                          </button>
+                          <button className={safeCurrentPage === page ? 'current' : ''} type="button" aria-label={`Go to page ${page}`} aria-current={safeCurrentPage === page ? 'page' : undefined} key={page} onClick={() => setCurrentPage(page)}>{page}</button>
                         ))}
                         <button type="button" aria-label="Next page" disabled={safeCurrentPage === pageCount} onClick={() => setCurrentPage(safeCurrentPage + 1)}>Next</button>
                       </div>

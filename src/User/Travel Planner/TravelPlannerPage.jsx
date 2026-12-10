@@ -339,12 +339,7 @@ function TravelPlannerPage() {
   return (
     <div className={`dashboard${sidebarOpen ? ' menu-open' : ''}`}>
       {sidebarOpen && (
-        <button
-          className="dashboard-overlay"
-          type="button"
-          aria-label="Close menu"
-          onClick={() => setSidebarOpen(false)}
-        />
+        <button className="dashboard-overlay" type="button" aria-label="Close menu" onClick={() => setSidebarOpen(false)} />
       )}
 
       <aside className={`dashboard-sidebar${sidebarOpen ? ' open' : ''}`}>
@@ -364,24 +359,12 @@ function TravelPlannerPage() {
             <span aria-hidden="true">✈️</span> Travel Planner
           </a>
         </nav>
-        <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}>
-          <span aria-hidden="true">↪</span> Log out
-        </button>
+        <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}><span aria-hidden="true">↪</span> Log out</button>
       </aside>
 
       <main className={`dashboard-main${sidebarOpen ? '' : ' sidebar-closed'}`}>
         <header className="dashboard-header">
-          <button
-            className="dashboard-menu-button"
-            type="button"
-            aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={sidebarOpen}
-            onClick={() => setSidebarOpen((open) => !open)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+          <button className="dashboard-menu-button" type="button" aria-label={sidebarOpen ? 'Close menu' : 'Open menu'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((open) => !open)}><span /><span /><span /></button>
           <div>
             <p className="dashboard-date">
               {new Intl.DateTimeFormat('en', {
@@ -439,43 +422,21 @@ function TravelPlannerPage() {
                 <label htmlFor="currency-amount">Amount</label>
                 <div className="currency-amount-input">
                   <span>{fromCurrency}</span>
-                  <input
-                    id="currency-amount"
-                    type="number"
-                    min="0"
-                    step="any"
-                    value={currencyAmount}
-                    onChange={(event) => setCurrencyAmount(event.target.value)}
-                  />
+                  <input id="currency-amount" type="number" min="0" step="any" value={currencyAmount} onChange={(event) => setCurrencyAmount(event.target.value)} />
                 </div>
               </div>
               <div className="currency-field">
                 <label htmlFor="currency-from">From</label>
-                <select
-                  id="currency-from"
-                  value={fromCurrency}
-                  onChange={(event) => setFromCurrency(event.target.value)}
-                >
+                <select id="currency-from" value={fromCurrency} onChange={(event) => setFromCurrency(event.target.value)}>
                   {currencies.map(([code, name]) => (
                     <option value={code} key={code}>{code} — {name}</option>
                   ))}
                 </select>
               </div>
-              <button
-                className="currency-swap"
-                type="button"
-                aria-label="Swap currencies"
-                onClick={swapCurrencies}
-              >
-                ⇄
-              </button>
+              <button className="currency-swap" type="button" aria-label="Swap currencies" onClick={swapCurrencies}>⇄</button>
               <div className="currency-field">
                 <label htmlFor="currency-to">To</label>
-                <select
-                  id="currency-to"
-                  value={toCurrency}
-                  onChange={(event) => setToCurrency(event.target.value)}
-                >
+                <select id="currency-to" value={toCurrency} onChange={(event) => setToCurrency(event.target.value)}>
                   {currencies.map(([code, name]) => (
                     <option value={code} key={code}>{code} — {name}</option>
                   ))}
@@ -517,98 +478,47 @@ function TravelPlannerPage() {
                   <span>Date</span>
                   <span className="travel-field-hint required">Required</span>
                 </label>
-                <input
-                  id="travel-date"
-                  type="date"
-                  value={date}
-                  onChange={(event) => setDate(event.target.value)}
-                  required
-                />
+                <input id="travel-date" type="date" value={date} onChange={(event) => setDate(event.target.value)} required />
               </div>
               <div className="travel-field travel-location-field">
                 <label htmlFor="travel-location">
                   <span>Location</span>
                   <span className="travel-field-hint required">Required</span>
                 </label>
-                <input
-                  id="travel-location"
-                  type="text"
-                  maxLength={120}
-                  placeholder="e.g. Kyoto, Japan"
-                  value={location}
-                  onChange={(event) => setLocation(event.target.value)}
-                  required
-                />
+                <input id="travel-location" type="text" maxLength={120} placeholder="e.g. Kyoto, Japan" value={location} onChange={(event) => setLocation(event.target.value)} required />
               </div>
               <div className="travel-field travel-place-field">
                 <label htmlFor="travel-place">
                   <span>Place or activity</span>
                   <span className="travel-field-hint required">Required</span>
                 </label>
-                <input
-                  id="travel-place"
-                  type="text"
-                  maxLength={120}
-                  placeholder="e.g. Fushimi Inari Shrine"
-                  value={place}
-                  onChange={(event) => setPlace(event.target.value)}
-                  required
-                />
+                <input id="travel-place" type="text" maxLength={120} placeholder="e.g. Fushimi Inari Shrine" value={place} onChange={(event) => setPlace(event.target.value)} required />
               </div>
               <div className="travel-field travel-time-field">
                 <label htmlFor="travel-time">
                   <span>Time</span>
                   <span className="travel-field-hint">Optional</span>
                 </label>
-                <input
-                  id="travel-time"
-                  type="time"
-                  value={time}
-                  onChange={(event) => setTime(event.target.value)}
-                />
+                <input id="travel-time" type="time" value={time} onChange={(event) => setTime(event.target.value)} />
               </div>
               <div className="travel-field travel-cost-field">
                 <label htmlFor="travel-cost">
                   <span>Estimated cost (SGD)</span>
                   <span className="travel-field-hint">Optional</span>
                 </label>
-                <input
-                  id="travel-cost"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  placeholder="Optional"
-                  value={estimatedCost}
-                  onChange={(event) => setEstimatedCost(event.target.value)}
-                />
+                <input id="travel-cost" type="number" min="0" step="0.01" placeholder="Optional" value={estimatedCost} onChange={(event) => setEstimatedCost(event.target.value)} />
               </div>
               <div className="travel-field travel-notes-field">
                 <label htmlFor="travel-notes">
                   <span>Notes</span>
                   <span className="travel-field-hint">Optional</span>
                 </label>
-                <textarea
-                  id="travel-notes"
-                  maxLength={500}
-                  placeholder="Bookings, reminders, or other details"
-                  rows={2}
-                  value={notes}
-                  onChange={(event) => setNotes(event.target.value)}
-                />
+                <textarea id="travel-notes" maxLength={500} placeholder="Bookings, reminders, or other details" rows={2} value={notes} onChange={(event) => setNotes(event.target.value)} />
               </div>
               <div className="travel-form-actions">
-                <button className="transaction-submit" type="submit" disabled={saving || !user}>
-                  {saving ? 'Saving...' : editingItemId ? 'Save changes' : 'Add to itinerary'}
-                </button>
+                <button className="transaction-submit" type="submit" disabled={saving || !user}>{saving ? 'Saving...' : editingItemId ? 'Save changes' : 'Add to itinerary'}</button>
                 {editingItemId && (
-                  <button
-                    className="transaction-cancel"
-                    type="button"
-                    onClick={resetForm}
-                    disabled={saving}
-                  >
-                    Cancel
-                  </button>
+                  <button className="transaction-cancel" type="button" onClick={resetForm} disabled={saving}>Cancel</button>
                 )}
               </div>
             </form>
@@ -661,22 +571,8 @@ function TravelPlannerPage() {
                         <td className="travel-notes-cell">{item.notes?.trim() || '—'}</td>
                         <td className="travel-actions-cell">
                           <div className="travel-item-actions">
-                            <button
-                              className="transaction-action edit"
-                              type="button"
-                              onClick={() => handleEditItem(item)}
-                              disabled={saving || deletingItemId !== null}
-                            >
-                              Edit
-                            </button>
-                            <button
-                              className="transaction-action delete"
-                              type="button"
-                              onClick={() => handleDeleteItem(item)}
-                              disabled={saving || deletingItemId !== null}
-                            >
-                              {deletingItemId === item.id ? 'Removing...' : 'Remove'}
-                            </button>
+                            <button className="transaction-action edit" type="button" onClick={() => handleEditItem(item)} disabled={saving || deletingItemId !== null}>Edit</button>
+                            <button className="transaction-action delete" type="button" onClick={() => handleDeleteItem(item)} disabled={saving || deletingItemId !== null}>{deletingItemId === item.id ? 'Removing...' : 'Remove'}</button>
                           </div>
                         </td>
                       </tr>

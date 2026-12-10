@@ -150,13 +150,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 6px;
+  margin-top: 8px;
 }
 
 .calendar-event-field {
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 
 .calendar-event-field label {

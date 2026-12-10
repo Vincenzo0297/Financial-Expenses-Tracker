@@ -194,12 +194,7 @@ function WishlistPage() {
   return (
     <div className={`dashboard${sidebarOpen ? ' menu-open' : ''}`}>
       {sidebarOpen && (
-        <button
-          className="dashboard-overlay"
-          type="button"
-          aria-label="Close menu"
-          onClick={() => setSidebarOpen(false)}
-        />
+        <button className="dashboard-overlay" type="button" aria-label="Close menu" onClick={() => setSidebarOpen(false)} />
       )}
 
       <aside className={`dashboard-sidebar${sidebarOpen ? ' open' : ''}`}>
@@ -219,24 +214,12 @@ function WishlistPage() {
             <span aria-hidden="true">✈️</span> Travel Planner
           </a>
         </nav>
-        <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}>
-          <span aria-hidden="true">↪</span> Log out
-        </button>
+        <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}><span aria-hidden="true">↪</span> Log out</button>
       </aside>
 
       <main className={`dashboard-main${sidebarOpen ? '' : ' sidebar-closed'}`}>
         <header className="dashboard-header">
-          <button
-            className="dashboard-menu-button"
-            type="button"
-            aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={sidebarOpen}
-            onClick={() => setSidebarOpen((open) => !open)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+          <button className="dashboard-menu-button" type="button" aria-label={sidebarOpen ? 'Close menu' : 'Open menu'} aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((open) => !open)}><span /><span /><span /></button>
           <div>
             <p className="dashboard-date">
               {new Intl.DateTimeFormat('en', {
@@ -266,52 +249,20 @@ function WishlistPage() {
             <form className="wishlist-form" onSubmit={handleSaveItem}>
               <div className="wishlist-field">
                 <label htmlFor="wishlist-item-name">Item name</label>
-                <input
-                  id="wishlist-item-name"
-                  type="text"
-                  maxLength={120}
-                  placeholder="e.g. New headphones"
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  required
-                />
+                <input id="wishlist-item-name" type="text" maxLength={120} placeholder="e.g. New headphones" value={name} onChange={(event) => setName(event.target.value)} required />
               </div>
               <div className="wishlist-field">
                 <label htmlFor="wishlist-item-price">Estimated price (SGD)</label>
-                <input
-                  id="wishlist-item-price"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  placeholder="Optional"
-                  value={estimatedPrice}
-                  onChange={(event) => setEstimatedPrice(event.target.value)}
-                />
+                <input id="wishlist-item-price" type="number" min="0" step="0.01" placeholder="Optional" value={estimatedPrice} onChange={(event) => setEstimatedPrice(event.target.value)} />
               </div>
               <div className="wishlist-field wishlist-comment-field">
                 <label htmlFor="wishlist-item-comment">Comment (optional)</label>
-                <textarea
-                  id="wishlist-item-comment"
-                  maxLength={500}
-                  placeholder="Add a note about this item"
-                  rows={3}
-                  value={comment}
-                  onChange={(event) => setComment(event.target.value)}
-                />
+                <textarea id="wishlist-item-comment" maxLength={500} placeholder="Add a note about this item" rows={3} value={comment} onChange={(event) => setComment(event.target.value)} />
               </div>
               <div className="wishlist-form-actions">
-                <button className="transaction-submit" type="submit" disabled={saving || !user}>
-                  {saving ? 'Saving...' : editingItemId ? 'Save changes' : 'Add to wishlist'}
-                </button>
+                <button className="transaction-submit" type="submit" disabled={saving || !user}>{saving ? 'Saving...' : editingItemId ? 'Save changes' : 'Add to wishlist'}</button>
                 {editingItemId && (
-                  <button
-                    className="transaction-cancel"
-                    type="button"
-                    onClick={resetForm}
-                    disabled={saving}
-                  >
-                    Cancel
-                  </button>
+                  <button className="transaction-cancel" type="button" onClick={resetForm} disabled={saving}>Cancel</button>
                 )}
               </div>
             </form>
@@ -346,22 +297,8 @@ function WishlistPage() {
                       )}
                     </div>
                     <div className="wishlist-item-actions">
-                      <button
-                        className="transaction-action edit"
-                        type="button"
-                        onClick={() => handleEditItem(item)}
-                        disabled={saving || deletingItemId !== null}
-                      >
-                        Edit
-                      </button>
-                      <button
-                        className="transaction-action delete"
-                        type="button"
-                        onClick={() => handleDeleteItem(item)}
-                        disabled={saving || deletingItemId !== null}
-                      >
-                        {deletingItemId === item.id ? 'Deleting...' : 'Delete'}
-                      </button>
+                      <button className="transaction-action edit" type="button" onClick={() => handleEditItem(item)} disabled={saving || deletingItemId !== null}>Edit</button>
+                      <button className="transaction-action delete" type="button" onClick={() => handleDeleteItem(item)} disabled={saving || deletingItemId !== null}>{deletingItemId === item.id ? 'Deleting...' : 'Delete'}</button>
                     </div>
                   </li>
                 ))}
