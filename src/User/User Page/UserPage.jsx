@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { deleteTransaction, saveTransaction } from '../userData.js'
 import { createTransactionsWorkbook, getTransactionType } from '../transactionWorkbook.js'
 import useDashboardData from '../useDashboardData.js'
@@ -441,9 +442,9 @@ function UserPage() {
         </a>
         <p className="dashboard-menu-heading">MENU</p>
         <nav className="dashboard-nav" aria-label="Main navigation">
-          <a className="dashboard-nav-item" href="/profile" onClick={closeMenuAfterNavigation}>
+          <Link className="dashboard-nav-item" to="/profile" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">👤</span> Profile
-          </a>
+          </Link>
           <a className="dashboard-nav-item" href="/calendar" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">📅</span> Calendar (Important Dates)
           </a>
