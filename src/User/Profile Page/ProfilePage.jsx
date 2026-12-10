@@ -157,6 +157,15 @@ function ProfilePage() {
           <a className="dashboard-nav-item" href="/user" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">⌂</span> Overview
           </a>
+          <a className="dashboard-nav-item" href="/calendar" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">📅</span> Calendar (Important Dates)
+          </a>
+          <a className="dashboard-nav-item" href="/wishlist" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">🎁</span> Wishlist / Things to buy
+          </a>
+          <a className="dashboard-nav-item" href="/Travel" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">✈️</span> Travel Planner
+          </a>
         </nav>
         <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}>
           <span aria-hidden="true">↪</span> Log out

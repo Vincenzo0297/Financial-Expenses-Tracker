@@ -444,6 +444,15 @@ function UserPage() {
           <a className="dashboard-nav-item" href="/profile" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">👤</span> Profile
           </a>
+          <a className="dashboard-nav-item" href="/calendar" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">📅</span> Calendar (Important Dates)
+          </a>
+          <a className="dashboard-nav-item" href="/wishlist" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">🎁</span> Wishlist / Things to buy
+          </a>
+          <a className="dashboard-nav-item" href="/Travel" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">✈️</span> Travel Planner
+          </a>
         </nav>
         <a className="dashboard-logout" href="/" onClick={closeMenuAfterNavigation}>
           <span aria-hidden="true">↪</span> Log out
