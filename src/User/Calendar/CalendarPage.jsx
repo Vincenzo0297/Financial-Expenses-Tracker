@@ -206,12 +206,7 @@ function CalendarPage() {
   return (
     <div className={`dashboard${sidebarOpen ? ' menu-open' : ''}`}>
       {sidebarOpen && (
-        <button
-          className="dashboard-overlay"
-          type="button"
-          aria-label="Close menu"
-          onClick={() => setSidebarOpen(false)}
-        />
+        <button className="dashboard-overlay" type="button" aria-label="Close menu" onClick={() => setSidebarOpen(false)}/>
       )}
 
       <aside className={`dashboard-sidebar${sidebarOpen ? ' open' : ''}`}>
@@ -255,13 +250,7 @@ function CalendarPage() {
               <h2>Hello, {displayName}</h2>
               <p>Keep track of birthdays, bills, appointments, and other dates that matter.</p>
             </div>
-            <button
-              className="calendar-today-button"
-              type="button"
-              onClick={() => selectDate(today)}
-            >
-              Go to today
-            </button>
+            <button className="calendar-today-button" type="button" onClick={() => selectDate(today)}>Go to today </button>
           </div>
 
           <section className="transactions-card calendar-card" aria-label="Calendar">
