@@ -26,6 +26,7 @@ function WishlistPage() {
   const [items, setItems] = useState([])
   const [name, setName] = useState('')
   const [estimatedPrice, setEstimatedPrice] = useState('')
+  const [comment, setComment] = useState('')
   const [editingItemId, setEditingItemId] = useState(null)
   const [deletingItemId, setDeletingItemId] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -93,6 +94,7 @@ function WishlistPage() {
   function resetForm() {
     setName('')
     setEstimatedPrice('')
+    setComment('')
     setEditingItemId(null)
     setError('')
     setStatus('')
@@ -101,6 +103,7 @@ function WishlistPage() {
   function handleEditItem(item) {
     setName(item.name)
     setEstimatedPrice(item.estimatedPrice == null ? '' : String(item.estimatedPrice))
+    setComment(item.comment || '')
     setEditingItemId(item.id)
     setError('')
     setStatus('')
@@ -113,6 +116,7 @@ function WishlistPage() {
 
     const trimmedName = name.trim()
     const parsedPrice = estimatedPrice.trim() === '' ? null : Number(estimatedPrice)
+    const trimmedComment = comment.trim()
 
     if (!trimmedName) {
       setError('Please enter an item name.')
@@ -129,6 +133,11 @@ function WishlistPage() {
       return
     }
 
+    if (trimmedComment.length > 500) {
+      setError('Comments must be 500 characters or fewer.')
+      return
+    }
+
     if (!user) {
       setError('Please sign in again to save wishlist items.')
       return
@@ -139,9 +148,11 @@ function WishlistPage() {
       await saveWishlistItem(user.uid, editingItemId, {
         name: trimmedName,
         estimatedPrice: parsedPrice,
+        comment: trimmedComment,
       })
       setName('')
       setEstimatedPrice('')
+      setComment('')
       setEditingItemId(null)
       setStatus(editingItemId ? 'Wishlist item updated.' : 'Wishlist item added.')
     } catch (saveError) {
@@ -165,6 +176,7 @@ function WishlistPage() {
       if (editingItemId === item.id) {
         setName('')
         setEstimatedPrice('')
+        setComment('')
         setEditingItemId(null)
       }
       setStatus('Wishlist item deleted.')
@@ -254,7 +266,7 @@ function WishlistPage() {
             <div className="dashboard-section-heading">
               <div>
                 <h2 id="wishlist-form-title">{editingItemId ? 'Edit wishlist item' : 'Add something to your wishlist'}</h2>
-                <p>Estimated price is optional.</p>
+                <p>Estimated price and comment are optional.</p>
               </div>
             </div>
 
@@ -281,6 +293,17 @@ function WishlistPage() {
                   placeholder="Optional"
                   value={estimatedPrice}
                   onChange={(event) => setEstimatedPrice(event.target.value)}
+                />
+              </div>
+              <div className="wishlist-field wishlist-comment-field">
+                <label htmlFor="wishlist-item-comment">Comment (optional)</label>
+                <textarea
+                  id="wishlist-item-comment"
+                  maxLength={500}
+                  placeholder="Add a note about this item"
+                  rows={3}
+                  value={comment}
+                  onChange={(event) => setComment(event.target.value)}
                 />
               </div>
               <div className="wishlist-form-actions">
@@ -325,6 +348,9 @@ function WishlistPage() {
                     <div className="wishlist-item-details">
                       <strong>{item.name}</strong>
                       <span>{item.estimatedPrice == null ? 'Price not set' : formatPrice(item.estimatedPrice)}</span>
+                      {item.comment?.trim() && (
+                        <p className="wishlist-item-comment">{item.comment}</p>
+                      )}
                     </div>
                     <div className="wishlist-item-actions">
                       <button
