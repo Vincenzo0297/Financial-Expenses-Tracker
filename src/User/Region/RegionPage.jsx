@@ -11,6 +11,7 @@ import './RegionPage.css'
 
 const mobileMenuQuery = '(max-width: 720px)'
 const regions = ['East', 'North', 'South', 'West']
+const pageSize = 10
 const selectedOptions = ['Yes', 'No', 'Nil']
 const dayOptions = ['Nil', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
@@ -26,6 +27,7 @@ function RegionPage() {
   )
   const [user, setUser] = useState(null)
   const [locations, setLocations] = useState([])
+  const [regionPages, setRegionPages] = useState({})
   const [activeRegion, setActiveRegion] = useState(null)
   const [locationName, setLocationName] = useState('')
   const [selected, setSelected] = useState('Nil')
@@ -278,6 +280,14 @@ function RegionPage() {
             <div className="region-grid">
               {regions.map((region) => {
                 const regionLocations = locationsByRegion.get(region) || []
+                const pageCount = Math.ceil(regionLocations.length / pageSize)
+                const currentPage = Math.min(regionPages[region] || 1, Math.max(pageCount, 1))
+                const visibleLocations = regionLocations.slice(
+                  (currentPage - 1) * pageSize,
+                  currentPage * pageSize,
+                )
+                const firstLocation = regionLocations.length ? (currentPage - 1) * pageSize + 1 : 0
+                const lastLocation = Math.min(currentPage * pageSize, regionLocations.length)
                 const formOpen = activeRegion === region
 
                 return (
@@ -355,7 +365,7 @@ function RegionPage() {
                         <tbody>
                           {regionLocations.length === 0 ? (
                             <tr><td className="region-empty" colSpan="6">No locations yet. Add one to get started.</td></tr>
-                          ) : regionLocations.map((location) => (
+                          ) : visibleLocations.map((location) => (
                             <tr key={location.id}>
                               <td className="region-location-name">{location.location}</td>
                               <td><span className={`region-pill region-pill-${(location.selected || 'Nil').toLowerCase()}`}>{location.selected || 'Nil'}</span></td>
@@ -379,6 +389,45 @@ function RegionPage() {
                         </tbody>
                       </table>
                     </div>
+                    {regionLocations.length > 0 && (
+                      <nav className="transaction-pagination" aria-label={`${region} location pages`}>
+                        <span aria-live="polite">
+                          Showing {firstLocation}–{lastLocation} of {regionLocations.length}
+                        </span>
+                        {pageCount > 1 && (
+                          <div className="pagination-controls">
+                            <button
+                              type="button"
+                              aria-label={`Previous ${region} locations page`}
+                              disabled={currentPage === 1}
+                              onClick={() => setRegionPages((pages) => ({ ...pages, [region]: currentPage - 1 }))}
+                            >
+                              Previous
+                            </button>
+                            {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
+                              <button
+                                className={currentPage === page ? 'current' : ''}
+                                type="button"
+                                aria-label={`Go to ${region} locations page ${page}`}
+                                aria-current={currentPage === page ? 'page' : undefined}
+                                key={page}
+                                onClick={() => setRegionPages((pages) => ({ ...pages, [region]: page }))}
+                              >
+                                {page}
+                              </button>
+                            ))}
+                            <button
+                              type="button"
+                              aria-label={`Next ${region} locations page`}
+                              disabled={currentPage === pageCount}
+                              onClick={() => setRegionPages((pages) => ({ ...pages, [region]: currentPage + 1 }))}
+                            >
+                              Next
+                            </button>
+                          </div>
+                        )}
+                      </nav>
+                    )}
                   </section>
                 )
               })}
