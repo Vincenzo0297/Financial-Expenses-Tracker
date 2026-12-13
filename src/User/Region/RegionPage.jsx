@@ -28,6 +28,7 @@ function RegionPage() {
   const [user, setUser] = useState(null)
   const [locations, setLocations] = useState([])
   const [regionPages, setRegionPages] = useState({})
+  const [regionSearches, setRegionSearches] = useState({})
   const [activeRegion, setActiveRegion] = useState(null)
   const [locationName, setLocationName] = useState('')
   const [selected, setSelected] = useState('Nil')
@@ -280,14 +281,21 @@ function RegionPage() {
             <div className="region-grid">
               {regions.map((region) => {
                 const regionLocations = locationsByRegion.get(region) || []
-                const pageCount = Math.ceil(regionLocations.length / pageSize)
+                const searchQuery = (regionSearches[region] || '').trim().toLowerCase()
+                const filteredLocations = searchQuery
+                  ? regionLocations.filter((location) => (
+                    typeof location.location === 'string'
+                    && location.location.toLowerCase().includes(searchQuery)
+                  ))
+                  : regionLocations
+                const pageCount = Math.ceil(filteredLocations.length / pageSize)
                 const currentPage = Math.min(regionPages[region] || 1, Math.max(pageCount, 1))
-                const visibleLocations = regionLocations.slice(
+                const paginatedLocations = filteredLocations.slice(
                   (currentPage - 1) * pageSize,
                   currentPage * pageSize,
                 )
-                const firstLocation = regionLocations.length ? (currentPage - 1) * pageSize + 1 : 0
-                const lastLocation = Math.min(currentPage * pageSize, regionLocations.length)
+                const firstLocation = filteredLocations.length ? (currentPage - 1) * pageSize + 1 : 0
+                const lastLocation = Math.min(currentPage * pageSize, filteredLocations.length)
                 const formOpen = activeRegion === region
 
                 return (
@@ -300,11 +308,29 @@ function RegionPage() {
                       <span className="region-location-count">{regionLocations.length} {regionLocations.length === 1 ? 'location' : 'locations'}</span>
                     </header>
 
-                    {!formOpen && (
-                      <button className="region-add-button" type="button" onClick={() => openForm(region)}>
-                        <span aria-hidden="true">＋</span> Add location
-                      </button>
-                    )}
+                    <div className="region-table-toolbar">
+                      <label className="region-search">
+                        <span className="sr-only">Search {region} locations</span>
+                        <input
+                          type="search"
+                          value={regionSearches[region] || ''}
+                          onChange={(event) => {
+                            setRegionSearches((searches) => ({
+                              ...searches,
+                              [region]: event.target.value,
+                            }))
+                            setRegionPages((pages) => ({ ...pages, [region]: 1 }))
+                          }}
+                          placeholder="Search locations"
+                        />
+                      </label>
+
+                      {!formOpen && (
+                        <button className="region-add-button" type="button" onClick={() => openForm(region)}>
+                          <span aria-hidden="true">＋</span> Add location
+                        </button>
+                      )}
+                    </div>
 
                     {formOpen && (
                       <form className="region-form" onSubmit={(event) => handleSaveLocation(event, region)}>
@@ -363,9 +389,15 @@ function RegionPage() {
                           </tr>
                         </thead>
                         <tbody>
-                          {regionLocations.length === 0 ? (
-                            <tr><td className="region-empty" colSpan="6">No locations yet. Add one to get started.</td></tr>
-                          ) : visibleLocations.map((location) => (
+                          {filteredLocations.length === 0 ? (
+                            <tr>
+                              <td className="region-empty" colSpan="6">
+                                {regionLocations.length === 0
+                                  ? 'No locations yet. Add one to get started.'
+                                  : 'No locations match your search.'}
+                              </td>
+                            </tr>
+                          ) : paginatedLocations.map((location) => (
                             <tr key={location.id}>
                               <td className="region-location-name">{location.location}</td>
                               <td><span className={`region-pill region-pill-${(location.selected || 'Nil').toLowerCase()}`}>{location.selected || 'Nil'}</span></td>
@@ -389,10 +421,10 @@ function RegionPage() {
                         </tbody>
                       </table>
                     </div>
-                    {regionLocations.length > 0 && (
+                    {filteredLocations.length > 0 && (
                       <nav className="transaction-pagination" aria-label={`${region} location pages`}>
                         <span aria-live="polite">
-                          Showing {firstLocation}–{lastLocation} of {regionLocations.length}
+                          Showing {firstLocation}–{lastLocation} of {filteredLocations.length}
                         </span>
                         {pageCount > 1 && (
                           <div className="pagination-controls">

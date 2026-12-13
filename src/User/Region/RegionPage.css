@@ -199,7 +199,44 @@
 }
 
 .region-add-button {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+.region-table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 14px;
+}
+
+.region-search {
+  min-width: 0;
+  flex: 1;
+}
+
+.region-search input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid var(--region-border);
+  border-radius: 9px;
+  color: #514654;
+  background: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 11px;
+}
+
+.region-search input::placeholder {
+  color: #8d8490;
+}
+
+.region-search input:focus {
+  border-color: var(--region-accent);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(70, 90, 120, 0.15);
 }
 
 .region-add-button span {
