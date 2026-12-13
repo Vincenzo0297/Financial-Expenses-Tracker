@@ -6,6 +6,7 @@ import ProfilePage from './User/Profile Page/ProfilePage.jsx'
 import CalendarPage from './User/Calendar/CalendarPage.jsx'
 import WishlistPage from './User/Wishlist/WishlistPage.jsx'
 import TravelPlannerPage from './User/Travel Planner/TravelPlannerPage.jsx'
+import RegionPage from './User/Region/RegionPage.jsx'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/Travel" element={<TravelPlannerPage />} />
+        <Route path="/regions" element={<RegionPage />} />
         <Route path="*" element={<Index />} />
       </Routes>
     </BrowserRouter>

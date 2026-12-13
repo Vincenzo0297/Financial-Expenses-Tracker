@@ -358,6 +358,9 @@ function TravelPlannerPage() {
           <a className="dashboard-nav-item selected" href="/Travel" aria-current="page" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">✈️</span> Travel Planner
           </a>
+          <a className="dashboard-nav-item" href="/regions" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">📍</span> Regions
+          </a>
         </nav>
         <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}><span aria-hidden="true">↪</span> Log out</button>
       </aside>

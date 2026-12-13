@@ -163,6 +163,43 @@ export function deleteTravelPlanItem(userId, itemId) {
   return deleteDoc(doc(db, 'users', userId, 'travelPlans', itemId))
 }
 
+export function subscribeToRegionLocations(userId, onChange, onError) {
+  const locationsQuery = query(
+    collection(db, 'users', userId, 'regionLocations'),
+    orderBy('location', 'asc'),
+  )
+
+  return onSnapshot(
+    locationsQuery,
+    (snapshot) => {
+      const locations = snapshot.docs.map((locationDocument) => ({
+        id: locationDocument.id,
+        ...locationDocument.data(),
+      }))
+      onChange(locations)
+    },
+    onError,
+  )
+}
+
+export function saveRegionLocation(userId, locationId, locationData) {
+  if (locationId) {
+    return updateDoc(
+      doc(db, 'users', userId, 'regionLocations', locationId),
+      locationData,
+    )
+  }
+
+  return addDoc(collection(db, 'users', userId, 'regionLocations'), {
+    ...locationData,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export function deleteRegionLocation(userId, locationId) {
+  return deleteDoc(doc(db, 'users', userId, 'regionLocations', locationId))
+}
+
 export function createUserProfile(userId, profile) {
   return setDoc(doc(db, 'users', userId), {
     ...profile,
