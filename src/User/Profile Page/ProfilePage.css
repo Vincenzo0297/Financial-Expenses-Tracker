@@ -145,3 +145,51 @@
     grid-template-columns: 1fr;
   }
 }
+
+.profile-dashboard .dashboard-main {
+  background: #f3f2f9;
+}
+
+.profile-dashboard .dashboard-header {
+  border-bottom-color: #e2ddef;
+  background: #faf9fd;
+}
+
+.profile-card {
+  border-color: #d7ceeb;
+  background: #f1edfa;
+}
+
+.profile-card .dashboard-section-heading h2 {
+  color: #5b477e;
+}
+
+.profile-field {
+  padding: 12px;
+  border: 1px solid #d6cbea;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.profile-field label {
+  color: #584777;
+}
+
+.profile-detail {
+  padding: 14px 12px;
+  border: 1px solid #e8d5c3;
+  border-radius: 11px;
+  background: #fff4e9;
+}
+
+.profile-detail strong {
+  color: #80522d;
+}
+
+.profile-save {
+  background: #674a91;
+}
+
+.profile-save:hover:not(:disabled) {
+  background: #553b7b;
+}

@@ -203,3 +203,43 @@
     flex-direction: column;
   }
 }
+
+.wishlist-dashboard .dashboard-main {
+  background: #f4f2fa;
+}
+
+.wishlist-dashboard .dashboard-header {
+  border-bottom-color: #e2ddef;
+  background: #faf9fd;
+}
+
+.wishlist-form-card {
+  border-color: #cbdcf1;
+  background: #edf5ff;
+}
+
+.wishlist-list-card {
+  border-color: #ded1ee;
+  background: #f4effb;
+}
+
+.wishlist-form-card .dashboard-section-heading h2 {
+  color: #315f91;
+}
+
+.wishlist-list-card .dashboard-section-heading h2 {
+  color: #674a91;
+}
+
+.wishlist-item {
+  border-color: #ddd2ed;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.wishlist-item:nth-child(even) {
+  background: #eee8f8;
+}
+
+.wishlist-item-details strong {
+  color: #51416f;
+}

@@ -819,3 +819,74 @@
     flex-direction: column;
   }
 }
+
+.overview-dashboard .dashboard-main {
+  background: #f1f5f8;
+}
+
+.overview-dashboard .dashboard-header {
+  border-bottom-color: #dce6ed;
+  background: #f9fbfc;
+}
+
+.overview-dashboard .add-transaction-card {
+  border-color: #a9c5e8;
+  background: #dceaff;
+}
+
+.overview-dashboard #transactions {
+  border-color: #efd9c6;
+  background: #fff4eb;
+}
+
+.overview-dashboard .yearly-summary-card {
+  border-color: #c8e2d1;
+  background: #edf7f0;
+}
+
+.overview-dashboard .yearly-chart-card {
+  border-color: #d9ccef;
+  background: #f4effb;
+}
+
+.overview-dashboard .add-transaction-card .dashboard-section-heading h2 {
+  color: #264f7f;
+}
+
+.overview-dashboard .add-transaction-card .dashboard-section-heading p,
+.overview-dashboard .add-transaction-card .transaction-field label {
+  color: #4a6382;
+}
+
+.overview-dashboard #transactions .dashboard-section-heading h2 {
+  color: #925c32;
+}
+
+.overview-dashboard .yearly-summary-card .dashboard-section-heading h2 {
+  color: #34704a;
+}
+
+.overview-dashboard .yearly-chart-card .dashboard-section-heading h2 {
+  color: #674a91;
+}
+
+.overview-dashboard .transaction-form {
+  border: 0;
+  background: transparent;
+}
+
+.overview-dashboard .yearly-summary-table th {
+  background: #d9eedf;
+}
+
+.overview-dashboard .yearly-summary-table td {
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.overview-dashboard #transactions .transaction-table th {
+  background: #fce6d5;
+}
+
+.overview-dashboard #transactions .transaction-table td {
+  background: rgba(255, 255, 255, 0.8);
+}

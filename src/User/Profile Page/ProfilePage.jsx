@@ -143,7 +143,7 @@ function ProfilePage() {
   const displayName = savedName || user?.displayName || 'Your profile'
 
   return (
-    <div className={`dashboard${sidebarOpen ? ' menu-open' : ''}`}>
+    <div className={`dashboard profile-dashboard${sidebarOpen ? ' menu-open' : ''}`}>
       {sidebarOpen && (
         <button className="dashboard-overlay" type="button" aria-label="Close menu" onClick={() => setSidebarOpen(false)} />
       )}

@@ -262,3 +262,83 @@
     grid-column: auto;
   }
 }
+
+.calendar-dashboard .dashboard-main {
+  background: #f0f5fc;
+}
+
+.calendar-dashboard .dashboard-header {
+  border-bottom-color: #dce6f2;
+  background: #f8faff;
+}
+
+.calendar-card {
+  border-color: #cbdcf1;
+  background: #eaf3ff;
+}
+
+.calendar-events-card {
+  border-color: #e0d3ef;
+  background: #f4effb;
+}
+
+.calendar-month-heading h2,
+.calendar-intro h2,
+.calendar-events-card .dashboard-section-heading h2 {
+  color: #355b86;
+}
+
+.calendar-month-controls button,
+.calendar-today-button {
+  border-color: #c4d6ef;
+  color: #315f91;
+  background: #fff;
+}
+
+.calendar-month-controls button:hover,
+.calendar-today-button:hover {
+  background: #dceafd;
+}
+
+.calendar-weekday {
+  color: #536f91;
+}
+
+.calendar-day {
+  border-color: #cbdcf1;
+  background: #fff;
+}
+
+.calendar-day:hover,
+.calendar-day.outside-month {
+  background: #f5f8fe;
+}
+
+.calendar-day.today .calendar-day-number,
+.calendar-day.selected .calendar-day-number {
+  color: #315f91;
+}
+
+.calendar-day.selected {
+  border-color: #477db7;
+  box-shadow: inset 0 0 0 1px #477db7;
+}
+
+.calendar-event-indicator {
+  color: #315f91;
+  background: #dceafd;
+}
+
+.calendar-events-card .calendar-event-item {
+  border-color: #ddd0ee;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.calendar-events-card .calendar-event-dot {
+  background: #7956a6;
+}
+
+.calendar-event-field input:focus {
+  border-color: #7956a6;
+  outline-color: rgba(121, 86, 166, 0.18);
+}

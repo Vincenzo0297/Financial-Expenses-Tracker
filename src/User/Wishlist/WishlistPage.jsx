@@ -192,7 +192,7 @@ function WishlistPage() {
   const displayName = user?.displayName || user?.email?.split('@')[0] || 'Your wishlist'
 
   return (
-    <div className={`dashboard${sidebarOpen ? ' menu-open' : ''}`}>
+    <div className={`dashboard wishlist-dashboard${sidebarOpen ? ' menu-open' : ''}`}>
       {sidebarOpen && (
         <button className="dashboard-overlay" type="button" aria-label="Close menu" onClick={() => setSidebarOpen(false)} />
       )}

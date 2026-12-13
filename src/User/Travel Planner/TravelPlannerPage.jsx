@@ -337,7 +337,7 @@ function TravelPlannerPage() {
   }
 
   return (
-    <div className={`dashboard${sidebarOpen ? ' menu-open' : ''}`}>
+    <div className={`dashboard travel-dashboard${sidebarOpen ? ' menu-open' : ''}`}>
       {sidebarOpen && (
         <button className="dashboard-overlay" type="button" aria-label="Close menu" onClick={() => setSidebarOpen(false)} />
       )}

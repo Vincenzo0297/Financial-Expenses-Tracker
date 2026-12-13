@@ -710,3 +710,94 @@
     font-size: 24px;
   }
 }
+
+.travel-dashboard .dashboard-main {
+  background: #f0f6f7;
+}
+
+.travel-dashboard .dashboard-header {
+  border-bottom-color: #dce9e9;
+  background: #f8fbfb;
+}
+
+.travel-stat-card:first-child {
+  border-color: #c8e2d1;
+  background: #edf7f0;
+}
+
+.travel-stat-card:last-child {
+  border-color: #efd8c6;
+  background: #fff3e9;
+}
+
+.travel-form-card {
+  border-color: #cbdcf1;
+  background: #edf5ff;
+}
+
+.currency-card {
+  border-color: #d9ccef;
+  background: #f4effb;
+}
+
+.travel-itinerary-card {
+  border-color: #c8e2d1;
+  background: #edf7f0;
+}
+
+.travel-form-card .dashboard-section-heading h2,
+.travel-form-card .travel-field label {
+  color: #315f91;
+}
+
+.currency-card .dashboard-section-heading h2,
+.currency-card .currency-field label {
+  color: #674a91;
+}
+
+.travel-itinerary-card .dashboard-section-heading h2 {
+  color: #34704a;
+}
+
+.travel-form {
+  border-color: #cbdcf1;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.currency-result {
+  border-color: #d9ccef;
+  background: linear-gradient(135deg, #eee8f8, #fff);
+}
+
+.currency-card .currency-field select:focus,
+.currency-amount-input:focus-within {
+  border-color: #7956a6;
+  box-shadow: 0 0 0 3px rgba(121, 86, 166, 0.14);
+}
+
+.currency-result strong {
+  color: #674a91;
+}
+
+.currency-card .currency-swap,
+.currency-card .dashboard-section-heading > .currency-card-icon {
+  color: #674a91;
+  background: #e9defb;
+}
+
+.travel-table th {
+  color: #34704a;
+  background: #d9eedf;
+}
+
+.travel-table td {
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.travel-table tbody tr:hover td {
+  background: #f3faf5;
+}
+
+.travel-day-cell strong {
+  color: #34704a;
+}
