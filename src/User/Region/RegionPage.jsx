@@ -240,6 +240,9 @@ function RegionPage() {
           <a className="dashboard-nav-item selected" href="/regions" aria-current="page" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">📍</span> Regions
           </a>
+          <a className="dashboard-nav-item" href="/activity" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">🎯</span> Activity
+          </a>
         </nav>
         <button className="dashboard-logout profile-logout" type="button" onClick={handleLogOut}>
           <span aria-hidden="true">↪</span> Log out

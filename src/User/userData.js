@@ -200,6 +200,43 @@ export function deleteRegionLocation(userId, locationId) {
   return deleteDoc(doc(db, 'users', userId, 'regionLocations', locationId))
 }
 
+export function subscribeToActivityItems(userId, onChange, onError) {
+  const activitiesQuery = query(
+    collection(db, 'users', userId, 'activityItems'),
+    orderBy('activity', 'asc'),
+  )
+
+  return onSnapshot(
+    activitiesQuery,
+    (snapshot) => {
+      const activities = snapshot.docs.map((activityDocument) => ({
+        id: activityDocument.id,
+        ...activityDocument.data(),
+      }))
+      onChange(activities)
+    },
+    onError,
+  )
+}
+
+export function saveActivityItem(userId, activityId, activityData) {
+  if (activityId) {
+    return updateDoc(
+      doc(db, 'users', userId, 'activityItems', activityId),
+      activityData,
+    )
+  }
+
+  return addDoc(collection(db, 'users', userId, 'activityItems'), {
+    ...activityData,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export function deleteActivityItem(userId, activityId) {
+  return deleteDoc(doc(db, 'users', userId, 'activityItems', activityId))
+}
+
 export function createUserProfile(userId, profile) {
   return setDoc(doc(db, 'users', userId), {
     ...profile,

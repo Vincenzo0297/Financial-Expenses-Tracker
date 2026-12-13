@@ -457,6 +457,9 @@ function UserPage() {
           <a className="dashboard-nav-item" href="/regions" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">📍</span> Regions
           </a>
+          <a className="dashboard-nav-item" href="/activity" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">🎯</span> Activity
+          </a>
         </nav>
         <a className="dashboard-logout" href="/" onClick={closeMenuAfterNavigation}>
           <span aria-hidden="true">↪</span> Log out
