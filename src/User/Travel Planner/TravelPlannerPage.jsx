@@ -80,6 +80,7 @@ function TravelPlannerPage() {
   const [loadingRates, setLoadingRates] = useState(true)
   const [currencyError, setCurrencyError] = useState('')
   const [editingItemId, setEditingItemId] = useState(null)
+  const [viewingItem, setViewingItem] = useState(null)
   const [deletingItemId, setDeletingItemId] = useState(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -127,7 +128,10 @@ function TravelPlannerPage() {
     }
 
     function closeSidebarOnEscape(event) {
-      if (event.key === 'Escape') setSidebarOpen(false)
+      if (event.key === 'Escape') {
+        if (viewingItem) setViewingItem(null)
+        else setSidebarOpen(false)
+      }
     }
 
     window.addEventListener('resize', syncSidebarToViewport)
@@ -137,7 +141,7 @@ function TravelPlannerPage() {
       window.removeEventListener('resize', syncSidebarToViewport)
       window.removeEventListener('keydown', closeSidebarOnEscape)
     }
-  }, [])
+  }, [viewingItem])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -571,15 +575,24 @@ function TravelPlannerPage() {
                           <strong>Day {dayNumberByItem.get(item.id)}</strong>
                           <span>{formatTripDate(item.date)}</span>
                         </td>
-                        <td className="travel-cell-emphasis">{item.location}</td>
-                        <td className="travel-cell-emphasis">{item.place}</td>
+                        <td className="travel-cell-emphasis">
+                          <div className="travel-truncated-cell" title={item.location}>{item.location}</div>
+                        </td>
+                        <td className="travel-cell-emphasis">
+                          <div className="travel-truncated-cell" title={item.place}>{item.place}</div>
+                        </td>
                         <td>{item.time || '—'}</td>
                         <td className="travel-cost-cell">
                           {item.estimatedCost == null ? '—' : formatCost(item.estimatedCost)}
                         </td>
-                        <td className="travel-notes-cell">{item.notes?.trim() || '—'}</td>
+                        <td className="travel-notes-cell">
+                          <div className="travel-truncated-cell" title={item.notes?.trim() || 'No notes provided.'}>
+                            {item.notes?.trim() || '—'}
+                          </div>
+                        </td>
                         <td className="travel-actions-cell">
                           <div className="travel-item-actions">
+                            <button className="transaction-action edit" type="button" onClick={() => setViewingItem(item)} aria-label={`View ${item.place}`}>View</button>
                             <button className="transaction-action edit" type="button" onClick={() => handleEditItem(item)} disabled={saving || deletingItemId !== null}>Edit</button>
                             <button className="transaction-action delete" type="button" onClick={() => handleDeleteItem(item)} disabled={saving || deletingItemId !== null}>{deletingItemId === item.id ? 'Removing...' : 'Remove'}</button>
                           </div>
@@ -593,6 +606,47 @@ function TravelPlannerPage() {
           </section>
         </div>
       </main>
+      {viewingItem && (
+        <div
+          className="travel-view-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setViewingItem(null)
+          }}
+        >
+          <section className="travel-view-dialog" role="dialog" aria-modal="true" aria-labelledby="travel-view-title">
+            <header className="travel-view-heading">
+              <h2 id="travel-view-title">{viewingItem.place}</h2>
+              <button type="button" className="travel-view-close" onClick={() => setViewingItem(null)} autoFocus aria-label="Close itinerary details">×</button>
+            </header>
+            <dl className="travel-view-details">
+              <div>
+                <dt>Date</dt>
+                <dd>{formatTripDate(viewingItem.date)}</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>{viewingItem.location}</dd>
+              </div>
+              <div>
+                <dt>Place or activity</dt>
+                <dd>{viewingItem.place}</dd>
+              </div>
+              <div>
+                <dt>Time</dt>
+                <dd>{viewingItem.time || 'Not set'}</dd>
+              </div>
+              <div>
+                <dt>Estimated cost</dt>
+                <dd>{viewingItem.estimatedCost == null ? 'Not set' : formatCost(viewingItem.estimatedCost)}</dd>
+              </div>
+              <div>
+                <dt>Notes</dt>
+                <dd>{viewingItem.notes?.trim() || 'No notes provided.'}</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      )}
     </div>
   )
 }

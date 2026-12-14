@@ -420,7 +420,11 @@ function FoodExplorerPage() {
                               {item.description || '—'}
                             </div>
                           </td>
-                          <td>{item.location}</td>
+                          <td>
+                            <div className="food-table-truncated" title={item.location}>
+                              {item.location}
+                            </div>
+                          </td>
                           <td>
                             <label className="food-table-tried" htmlFor={`food-tried-${item.id}`}>
                               <input

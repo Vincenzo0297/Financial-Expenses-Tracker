@@ -562,6 +562,13 @@
   overflow-wrap: anywhere;
 }
 
+.travel-table .travel-truncated-cell {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .travel-table .travel-actions-column,
 .travel-table .travel-actions-cell {
   text-align: right;
@@ -578,6 +585,84 @@
   color: #9c909d;
   text-align: center;
   font-size: 12px;
+}
+
+.travel-view-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(32, 27, 35, 0.55);
+}
+
+.travel-view-dialog {
+  width: min(100%, 520px);
+  max-height: min(80vh, 640px);
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid #c8e2d1;
+  border-radius: 16px;
+  background: #f8fcf8;
+  box-shadow: 0 20px 60px rgba(32, 27, 35, 0.25);
+}
+
+.travel-view-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dce9df;
+}
+
+.travel-view-heading h2 {
+  margin: 0;
+  color: #34704a;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.travel-view-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  color: #625a69;
+  background: #e4f1e8;
+  cursor: pointer;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.travel-view-close:focus-visible {
+  outline: 2px solid #34704a;
+  outline-offset: 2px;
+}
+
+.travel-view-details {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0 0;
+}
+
+.travel-view-details dt {
+  margin-bottom: 5px;
+  color: #817783;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.travel-view-details dd {
+  margin: 0;
+  color: #514654;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 @media (max-width: 1050px) {
