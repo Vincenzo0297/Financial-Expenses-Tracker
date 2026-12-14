@@ -414,7 +414,7 @@ function FoodExplorerPage() {
                           <td>{item.category || '—'}</td>
                           <td>
                             <div
-                              className="food-table-description"
+                              className="food-table-truncated"
                               title={item.description || 'No description provided.'}
                             >
                               {item.description || '—'}
