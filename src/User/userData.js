@@ -237,6 +237,40 @@ export function deleteActivityItem(userId, activityId) {
   return deleteDoc(doc(db, 'users', userId, 'activityItems', activityId))
 }
 
+export function subscribeToFoodExplorerItems(userId, onChange, onError) {
+  const foodItemsQuery = query(
+    collection(db, 'users', userId, 'foodExplorerItems'),
+    orderBy('name', 'asc'),
+  )
+
+  return onSnapshot(
+    foodItemsQuery,
+    (snapshot) => {
+      const foodItems = snapshot.docs.map((foodDocument) => ({
+        id: foodDocument.id,
+        ...foodDocument.data(),
+      }))
+      onChange(foodItems)
+    },
+    onError,
+  )
+}
+
+export function saveFoodExplorerItem(userId, foodData) {
+  return addDoc(collection(db, 'users', userId, 'foodExplorerItems'), {
+    ...foodData,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export function updateFoodExplorerItem(userId, foodId, changes) {
+  return updateDoc(doc(db, 'users', userId, 'foodExplorerItems', foodId), changes)
+}
+
+export function deleteFoodExplorerItem(userId, foodId) {
+  return deleteDoc(doc(db, 'users', userId, 'foodExplorerItems', foodId))
+}
+
 export function createUserProfile(userId, profile) {
   return setDoc(doc(db, 'users', userId), {
     ...profile,

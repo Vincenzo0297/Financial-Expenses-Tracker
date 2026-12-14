@@ -210,6 +210,9 @@ function WishlistPage() {
           <a className="dashboard-nav-item selected" href="/wishlist" aria-current="page" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">🎁</span> Wishlist / Things to buy
           </a>
+          <a className="dashboard-nav-item" href="/food-explorer" onClick={closeMenuAfterNavigation}>
+            <span aria-hidden="true">🍜</span> Food Explorer
+          </a>
           <a className="dashboard-nav-item" href="/Travel" onClick={closeMenuAfterNavigation}>
             <span aria-hidden="true">✈️</span> Travel Planner
           </a>
