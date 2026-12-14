@@ -19,6 +19,7 @@ function FoodExplorerPage() {
   )
   const [user, setUser] = useState(null)
   const [foodItems, setFoodItems] = useState([])
+  const [foodNameSearch, setFoodNameSearch] = useState('')
   const [name, setName] = useState('')
   const [category, setCategory] = useState('')
   const [description, setDescription] = useState('')
@@ -178,6 +179,7 @@ function FoodExplorerPage() {
       }
       resetForm()
       setCurrentPage(1)
+      setFoodNameSearch('')
       setStatus(wasEditing ? 'Food updated.' : 'Food added to your explorer.')
     } catch (saveError) {
       setError(`Unable to save this food (Firebase error: ${saveError.code || 'unknown'}).`)
@@ -234,14 +236,21 @@ function FoodExplorerPage() {
   }
 
   const displayName = user?.displayName || user?.email?.split('@')[0] || 'Food Explorer'
-  const pageCount = Math.ceil(foodItems.length / pageSize)
+  const normalizedFoodNameSearch = foodNameSearch.trim().toLowerCase()
+  const filteredFoodItems = normalizedFoodNameSearch
+    ? foodItems.filter((item) => (
+      typeof item.name === 'string'
+      && item.name.toLowerCase().includes(normalizedFoodNameSearch)
+    ))
+    : foodItems
+  const pageCount = Math.ceil(filteredFoodItems.length / pageSize)
   const safeCurrentPage = Math.min(currentPage, Math.max(pageCount, 1))
-  const visibleFoodItems = foodItems.slice(
+  const visibleFoodItems = filteredFoodItems.slice(
     (safeCurrentPage - 1) * pageSize,
     safeCurrentPage * pageSize,
   )
-  const firstFood = foodItems.length ? (safeCurrentPage - 1) * pageSize + 1 : 0
-  const lastFood = Math.min(safeCurrentPage * pageSize, foodItems.length)
+  const firstFood = filteredFoodItems.length ? (safeCurrentPage - 1) * pageSize + 1 : 0
+  const lastFood = Math.min(safeCurrentPage * pageSize, filteredFoodItems.length)
 
   return (
     <div className={`dashboard food-explorer-dashboard${sidebarOpen ? ' menu-open' : ''}`}>
@@ -353,13 +362,31 @@ function FoodExplorerPage() {
             <div className="dashboard-section-heading">
               <div>
                 <h2 id="food-list-title">Foods to explore</h2>
-                <p>{foodItems.length} {foodItems.length === 1 ? 'food' : 'foods'}</p>
+                <p>
+                  {foodNameSearch.trim()
+                    ? `${filteredFoodItems.length} of ${foodItems.length} foods`
+                    : `${foodItems.length} ${foodItems.length === 1 ? 'food' : 'foods'}`}
+                </p>
               </div>
             </div>
             {loading ? (
               <p className="food-empty" role="status">Loading your food list...</p>
             ) : (
               <>
+                <div className="food-search-toolbar">
+                  <label className="food-name-search">
+                    <span>Search by food name</span>
+                    <input
+                      type="search"
+                      value={foodNameSearch}
+                      onChange={(event) => {
+                        setFoodNameSearch(event.target.value)
+                        setCurrentPage(1)
+                      }}
+                      placeholder="Enter a food name"
+                    />
+                  </label>
+                </div>
                 <div className="food-table-wrapper" role="region" aria-label="Food explorer entries" tabIndex={0}>
                   <table className="food-table">
                     <thead>
@@ -376,6 +403,10 @@ function FoodExplorerPage() {
                       {foodItems.length === 0 ? (
                         <tr>
                           <td className="food-table-empty" colSpan="6">Nothing here yet. Select “Add food” to start your list.</td>
+                        </tr>
+                      ) : filteredFoodItems.length === 0 ? (
+                        <tr>
+                          <td className="food-table-empty" colSpan="6">No foods match “{foodNameSearch.trim()}”.</td>
                         </tr>
                       ) : visibleFoodItems.map((item) => (
                         <tr key={item.id}>
@@ -420,10 +451,10 @@ function FoodExplorerPage() {
                     </tbody>
                   </table>
                 </div>
-                {foodItems.length > 0 && (
+                {filteredFoodItems.length > 0 && (
                   <nav className="transaction-pagination" aria-label="Food explorer pages">
                     <span aria-live="polite">
-                      Showing {firstFood}–{lastFood} of {foodItems.length}
+                      Showing {firstFood}–{lastFood} of {filteredFoodItems.length}
                     </span>
                     {pageCount > 1 && (
                       <div className="pagination-controls">
