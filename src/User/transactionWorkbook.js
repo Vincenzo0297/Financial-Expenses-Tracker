@@ -197,16 +197,10 @@ export function createTravelPlanWorkbook(items) {
   const headers = ['Trip day', 'Location', 'Place / activity', 'Time', 'Est. cost', 'Notes']
   const dates = [...new Set(items.map((item) => item.date))].sort()
   const firstTripDay = dates.length > 0 ? getUtcDayIndex(dates[0]) : 0
-  const rows = []
-  const mergedRanges = []
+  const rows = [{ values: headers, styleId: 4 }]
 
   dates.forEach((date) => {
     const dayNumber = getUtcDayIndex(date) - firstTripDay + 1
-    const sectionRow = rows.length + 1
-    rows.push({ values: [`Day ${dayNumber}`], styleId: 3 })
-    mergedRanges.push(`<mergeCell ref="A${sectionRow}:F${sectionRow}"/>`)
-    rows.push({ values: headers, styleId: 4 })
-
     items.filter((item) => item.date === date).forEach((item) => {
       rows.push({
         values: [
@@ -244,7 +238,6 @@ export function createTravelPlanWorkbook(items) {
     <col min="6" max="6" width="40" customWidth="1"/>
   </cols>
   <sheetData>${worksheetRows}</sheetData>
-  ${mergedRanges.length > 0 ? `<mergeCells count="${mergedRanges.length}">${mergedRanges.join('')}</mergeCells>` : ''}
 </worksheet>`
 
   return createWorkbookPackage(worksheetXml, createTravelWorkbookXml())
