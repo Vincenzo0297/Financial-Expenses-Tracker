@@ -6,6 +6,7 @@ import {
   saveTravelPlanItem,
   subscribeToTravelPlans,
 } from '../userData.js'
+import { createTravelPlanWorkbook } from '../transactionWorkbook.js'
 import '../User Page/UserPage.css'
 import './TravelPlannerPage.css'
 
@@ -245,6 +246,23 @@ function TravelPlannerPage() {
     setEditingItemId(item.id)
     setError('')
     setStatus('')
+  }
+
+  function handleExportItinerary() {
+    const workbook = createTravelPlanWorkbook(items)
+    const blob = new Blob([workbook], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    })
+    const downloadUrl = URL.createObjectURL(blob)
+    const downloadLink = document.createElement('a')
+
+    downloadLink.href = downloadUrl
+    downloadLink.download = `travel-itinerary-${getLocalDateValue()}.xlsx`
+    downloadLink.hidden = true
+    document.body.appendChild(downloadLink)
+    downloadLink.click()
+    downloadLink.remove()
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 0)
   }
 
   function swapCurrencies() {
@@ -546,6 +564,14 @@ function TravelPlannerPage() {
                 <h2 id="travel-itinerary-title">Your itinerary</h2>
                 <p>{items.length} {items.length === 1 ? 'place' : 'places'} planned · day numbers start from your earliest date</p>
               </div>
+              <button
+                className="transaction-export"
+                type="button"
+                onClick={handleExportItinerary}
+                disabled={loading || Boolean(error) || items.length === 0}
+              >
+                Export Excel (.xlsx)
+              </button>
             </div>
 
             {loading ? (

@@ -74,27 +74,67 @@ function createWorkbookXml() {
 </workbook>`
 }
 
+function createTravelWorkbookXml() {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="${spreadsheetNamespace}" xmlns:r="${relationshipsNamespace}">
+  <bookViews><workbookView/></bookViews>
+  <sheets><sheet name="Itinerary" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`
+}
+
 function createStylesXml() {
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="${spreadsheetNamespace}">
   <numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts>
-  <fonts count="2">
+  <fonts count="3">
     <font><sz val="11"/><name val="Calibri"/></font>
     <font><b/><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><color rgb="FFFFFFFF"/><sz val="12"/><name val="Calibri"/></font>
   </fonts>
-  <fills count="2">
+  <fills count="3">
     <fill><patternFill patternType="none"/></fill>
     <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF34704A"/><bgColor indexed="64"/></patternFill></fill>
   </fills>
   <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
   <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-  <cellXfs count="3">
+  <cellXfs count="6">
     <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
     <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
     <xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+    <xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>
+    <xf numFmtId="4" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1"/>
+    <xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
   </cellXfs>
   <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`
+}
+
+function createWorkbookPackage(worksheetXml, workbookXml) {
+  const files = {
+    '[Content_Types].xml': strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="${contentTypesNamespace}">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`),
+    '_rels/.rels': strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="${packageRelationshipsNamespace}">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`),
+    'xl/workbook.xml': strToU8(workbookXml),
+    'xl/_rels/workbook.xml.rels': strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="${packageRelationshipsNamespace}">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`),
+    'xl/worksheets/sheet1.xml': strToU8(worksheetXml),
+    'xl/styles.xml': strToU8(createStylesXml()),
+  }
+
+  return zipSync(files, { level: 6 })
 }
 
 export function createTransactionsWorkbook(transactions) {
@@ -145,28 +185,67 @@ export function createTransactionsWorkbook(transactions) {
   <sheetData>${worksheetRows}</sheetData>
   <autoFilter ref="A1:D${lastRow}"/>
 </worksheet>`
-  const files = {
-    '[Content_Types].xml': strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="${contentTypesNamespace}">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
-  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
-</Types>`),
-    '_rels/.rels': strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="${packageRelationshipsNamespace}">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
-</Relationships>`),
-    'xl/workbook.xml': strToU8(createWorkbookXml()),
-    'xl/_rels/workbook.xml.rels': strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="${packageRelationshipsNamespace}">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
-  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
-</Relationships>`),
-    'xl/worksheets/sheet1.xml': strToU8(worksheetXml),
-    'xl/styles.xml': strToU8(createStylesXml()),
-  }
+  return createWorkbookPackage(worksheetXml, createWorkbookXml())
+}
 
-  return zipSync(files, { level: 6 })
+function getUtcDayIndex(dateValue) {
+  const [year, month, day] = String(dateValue).split('-').map(Number)
+  return Date.UTC(year, month - 1, day) / 86400000
+}
+
+export function createTravelPlanWorkbook(items) {
+  const headers = ['Trip day', 'Location', 'Place / activity', 'Time', 'Est. cost', 'Notes']
+  const dates = [...new Set(items.map((item) => item.date))].sort()
+  const firstTripDay = dates.length > 0 ? getUtcDayIndex(dates[0]) : 0
+  const rows = []
+  const mergedRanges = []
+
+  dates.forEach((date) => {
+    const dayNumber = getUtcDayIndex(date) - firstTripDay + 1
+    const sectionRow = rows.length + 1
+    rows.push({ values: [`Day ${dayNumber}`], styleId: 3 })
+    mergedRanges.push(`<mergeCell ref="A${sectionRow}:F${sectionRow}"/>`)
+    rows.push({ values: headers, styleId: 4 })
+
+    items.filter((item) => item.date === date).forEach((item) => {
+      rows.push({
+        values: [
+          `Day ${dayNumber}`,
+          item.location ?? '',
+          item.place ?? '',
+          item.time ?? '',
+          item.estimatedCost ?? '',
+          item.notes?.trim() ?? '',
+        ],
+      })
+    })
+  })
+
+  const worksheetRows = rows.map(({ values, styleId }, rowIndex) => (
+    `<row r="${rowIndex + 1}">${values.map((value, columnIndex) => {
+      const reference = `${'ABCDEF'[columnIndex]}${rowIndex + 1}`
+      const cellStyleId = styleId ?? (columnIndex === 4 && typeof value === 'number' ? 5 : undefined)
+
+      return createCellXml(reference, value, cellStyleId)
+    }).join('')}</row>`
+  )).join('')
+  const lastRow = rows.length
+  const worksheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="${spreadsheetNamespace}">
+  <dimension ref="A1:F${Math.max(lastRow, 1)}"/>
+  <sheetViews><sheetView workbookViewId="0"/></sheetViews>
+  <sheetFormatPr defaultRowHeight="15"/>
+  <cols>
+    <col min="1" max="1" width="12" customWidth="1"/>
+    <col min="2" max="2" width="24" customWidth="1"/>
+    <col min="3" max="3" width="30" customWidth="1"/>
+    <col min="4" max="4" width="12" customWidth="1"/>
+    <col min="5" max="5" width="14" customWidth="1"/>
+    <col min="6" max="6" width="40" customWidth="1"/>
+  </cols>
+  <sheetData>${worksheetRows}</sheetData>
+  ${mergedRanges.length > 0 ? `<mergeCells count="${mergedRanges.length}">${mergedRanges.join('')}</mergeCells>` : ''}
+</worksheet>`
+
+  return createWorkbookPackage(worksheetXml, createTravelWorkbookXml())
 }
