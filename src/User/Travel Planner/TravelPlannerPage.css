@@ -844,6 +844,22 @@
   color: #34704a;
 }
 
+.travel-export-button {
+  border-color: #315f91;
+  color: #fff;
+  background: #315f91;
+}
+
+.travel-export-button:hover:not(:disabled) {
+  border-color: #264f7f;
+  background: #264f7f;
+}
+
+.travel-export-button:focus-visible {
+  outline: 3px solid rgba(49, 95, 145, 0.24);
+  outline-offset: 2px;
+}
+
 .travel-form {
   border-color: #cbdcf1;
   background: rgba(255, 255, 255, 0.72);

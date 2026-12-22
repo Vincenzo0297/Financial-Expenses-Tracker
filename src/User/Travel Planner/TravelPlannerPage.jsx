@@ -565,7 +565,7 @@ function TravelPlannerPage() {
                 <p>{items.length} {items.length === 1 ? 'place' : 'places'} planned · day numbers start from your earliest date</p>
               </div>
               <button
-                className="transaction-export"
+                className="transaction-export travel-export-button"
                 type="button"
                 onClick={handleExportItinerary}
                 disabled={loading || Boolean(error) || items.length === 0}
