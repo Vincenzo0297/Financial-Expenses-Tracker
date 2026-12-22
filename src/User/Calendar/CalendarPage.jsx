@@ -11,12 +11,23 @@ import './CalendarPage.css'
 
 const mobileMenuQuery = '(max-width: 720px)'
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const selectedDateStorageKey = 'calendar-selected-date'
 
 function getLocalDateValue(date = new Date()) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
+}
+
+function getInitialSelectedDate() {
+  const savedDate = window.sessionStorage.getItem(selectedDateStorageKey)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(savedDate || '')) return getLocalDateValue()
+
+  const parsedDate = new Date(`${savedDate}T00:00:00`)
+  return Number.isNaN(parsedDate.getTime()) || getLocalDateValue(parsedDate) !== savedDate
+    ? getLocalDateValue()
+    : savedDate
 }
 
 function formatDate(date) {
@@ -35,10 +46,10 @@ function CalendarPage() {
   )
   const [user, setUser] = useState(null)
   const [events, setEvents] = useState([])
-  const [selectedDate, setSelectedDate] = useState(today)
+  const [selectedDate, setSelectedDate] = useState(getInitialSelectedDate)
   const [viewMonth, setViewMonth] = useState(() => {
-    const now = new Date()
-    return new Date(now.getFullYear(), now.getMonth(), 1)
+    const [year, month] = getInitialSelectedDate().split('-').map(Number)
+    return new Date(year, month - 1, 1)
   })
   const [title, setTitle] = useState('')
   const [loading, setLoading] = useState(true)
@@ -141,6 +152,7 @@ function CalendarPage() {
   }
 
   function selectDate(date) {
+    window.sessionStorage.setItem(selectedDateStorageKey, date)
     setSelectedDate(date)
     setStatus('')
     const [year, month] = date.split('-').map(Number)

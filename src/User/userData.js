@@ -102,6 +102,10 @@ export function subscribeToWishlistItems(userId, onChange, onError) {
         id: itemDocument.id,
         ...itemDocument.data(),
       }))
+      items.sort((firstItem, secondItem) => (
+        (secondItem.createdAt?.toMillis?.() ?? 0) - (firstItem.createdAt?.toMillis?.() ?? 0)
+        || firstItem.name.localeCompare(secondItem.name)
+      ))
       onChange(items)
     },
     onError,
